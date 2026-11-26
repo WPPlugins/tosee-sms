@@ -1,0 +1,38 @@
+.tosee-order-map {
+    clear: both;
+    margin: 14px 0;
+    max-width: 100%;
+}
+.tosee-order-map > summary {
+    color: #2271b1;
+    cursor: pointer;
+    padding: 8px 0;
+    line-height: 1.8;
+}
+.tosee-order-map > summary:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 3px;
+}
+.tosee-order-map-canvas {
+    height: 300px;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    box-sizing: border-box;
+    direction: ltr;
+    isolation: isolate;
+}
+.tosee-order-map .leaflet-tooltip {
+    direction: rtl;
+    font-family: inherit;
+}
+.tosee-order-map-status {
+    color: #9a3412;
+}
+.tosee-order-map bdi {
+    user-select: all;
+}
+.tosee-order-map .leaflet-control-attribution {
+    font-size: 10px;
+}

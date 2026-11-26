@@ -1,0 +1,6 @@
+<?php
+defined('ABSPATH')||exit;
+class Tosee_Delivery_Method extends WC_Shipping_Method{
+ function __construct($instance_id=0){$this->id='tosee_delivery';$this->instance_id=0;$this->method_title='ارسال و زمان تحویل طوسی';$this->title=$this->method_title;$this->supports=[];$this->enabled=Tosee_Delivery::active()?'yes':'no';$this->tax_status='taxable';}
+ function calculate_shipping($package=[]){if(!Tosee_Delivery::active())return;$i=$package['_td_index']??0;$choice=Tosee_Delivery_Checkout::selection($i);$owner=Tosee_Delivery_Checkout::owner($i,false);foreach(Tosee_Delivery::methods() as $c){if(!$c['enabled']||(defined('REST_REQUEST')&&REST_REQUEST&&!in_array($c['mode'],['none','estimate'],true)))continue;try{$s=Tosee_Delivery::evaluate($c,$package,($choice['method']??'')===$c['id']?($choice['value']??''):'',$owner);$this->tax_status=$c['taxable']?'taxable':'none';$this->add_rate(['id'=>$s['rate_id'],'label'=>$s['title'],'cost'=>$s['cost'],'package'=>$package,'meta_data'=>['_tosee_delivery_method'=>$c['id']]]);}catch(Tosee_Delivery_Failure $e){if(!in_array($e->reason,['conditions','capacity','slot'],true))Tosee_Delivery::failure($e);}catch(Throwable $e){Tosee_Delivery::failure($e);}}}
+}

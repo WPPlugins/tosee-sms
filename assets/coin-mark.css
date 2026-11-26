@@ -1,0 +1,12 @@
+.woocommerce-MyAccount-navigation:not(.tsa-icon-navigation)
+    .woocommerce-MyAccount-navigation-link--tosee-club
+    a::before {
+    content: "";
+    display: inline-block;
+    width: 1.35em;
+    height: 1.35em;
+    flex: none;
+    margin-inline-end: 0.45em;
+    vertical-align: middle;
+    background: var(--tly-account-coin, url("coin.svg")) center / contain no-repeat;
+}

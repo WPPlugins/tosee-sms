@@ -1,0 +1,131 @@
+.tsh {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border-radius: var(--tsh-radius);
+    background: var(--tsh-bg);
+    color: var(--tsh-color);
+    font: inherit;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.tsh [hidden] {
+    display: none !important;
+}
+.tsh-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--tsh-gap);
+}
+.tsh a,
+.tsh summary {
+    color: var(--tsh-color);
+    text-decoration: none;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    font: inherit;
+}
+.tsh-actions > a,
+.tsh summary {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    min-height: 40px;
+    min-width: 40px;
+    justify-content: center;
+    padding: 0;
+}
+.tsh svg {
+    width: var(--tsh-size);
+    height: var(--tsh-size);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    flex-shrink: 0;
+}
+.tsh summary {
+    list-style: none;
+}
+.tsh summary::-webkit-details-marker {
+    display: none;
+}
+.tsh-arrow {
+    font-size: 12px;
+    margin-inline-start: 6px;
+}
+.tsh-account {
+    position: relative;
+}
+.tsh-account nav {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 100%;
+    min-width: 220px;
+    max-width: 85vw;
+    background: var(--tsh-bg);
+    border: 1px solid #e5e7eb;
+    border-radius: var(--tsh-radius);
+    box-shadow: 0 8px 24px #0002;
+    z-index: 999;
+    padding: 8px;
+}
+.tsh-account nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+.tsh-account nav a:hover {
+    background: #8881;
+}
+.tsh-count {
+    position: absolute;
+    bottom: 0;
+    inset-inline-end: 0;
+    border-radius: 5px;
+    background: var(--tsh-badge);
+    color: #fff;
+    font-size: 10px;
+    line-height: 16px;
+    min-width: 16px;
+    text-align: center;
+    padding: 0 2px;
+}
+.tsh-cart {
+    border-inline-start: 1px solid #e5e7eb !important;
+    padding-inline-start: 12px !important;
+}
+.tsh-address {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px !important;
+}
+.tsh-address svg {
+    width: 18px;
+    height: 18px;
+}
+.tsh-address.is-warning {
+    color: var(--tsh-warning);
+}
+.tsh :is(a, summary):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+.tsh-preview {
+    padding: 20px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    pointer-events: none;
+}
+.tsh-editor {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 24px;
+    padding-top: 12px;
+}
+.tsh-editor input[type="number"] {
+    width: 80px;
+}

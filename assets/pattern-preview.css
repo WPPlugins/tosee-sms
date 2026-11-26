@@ -1,0 +1,105 @@
+.tsp-order {
+    margin-block: 16px;
+    border-block-start: 1px solid #ddd;
+    padding-block: 12px;
+}
+.tsp-order > summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Same pattern card in the plugin and on the WooCommerce order screen. */
+.tsp-pattern {
+    box-sizing: border-box;
+    max-width: 100%;
+    margin-block: 16px;
+    padding: 15px;
+    border: 1px solid #e5ddd4;
+    border-radius: 11px;
+    background: #faf9f7;
+    overflow-wrap: anywhere;
+}
+.tsp-pattern .ta-example-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.tsp-pattern .ta-example-heading > span,
+.tsp-pattern .ta-example-caption,
+.tsp-pattern dd {
+    color: #5e6873;
+}
+.tsp-pattern .ta-example-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+.tsp-pattern .ta-example-columns > div {
+    min-width: 0;
+}
+.tsp-pattern label {
+    display: block;
+    margin-bottom: 6px;
+}
+.tsp-pattern input:not([hidden]),
+.tsp-pattern textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin-block: 6px 10px;
+}
+.tsp-pattern textarea {
+    resize: vertical;
+    unicode-bidi: plaintext;
+}
+.tsp-pattern blockquote {
+    margin: 7px 0 16px;
+    padding: 14px;
+    border: 1px solid #e9ded1;
+    border-radius: 11px;
+    background: #fffaf3;
+    color: #4d4033;
+    white-space: pre-line;
+    unicode-bidi: plaintext;
+}
+.tsp-pattern .ta-example-map > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    border-bottom: 1px dashed #ddd;
+}
+.tsp-pattern .ta-example-map dd {
+    margin: 0;
+}
+.tsp-pattern .ta-example-map dd > small {
+    display: block;
+}
+.tsp-pattern .button {
+    white-space: normal;
+    max-width: 100%;
+}
+.tsp-pattern details {
+    margin-block: 12px;
+}
+.tsp-pattern summary {
+    cursor: pointer;
+}
+.tsp-pattern [data-tsp-validation] {
+    color: #934013;
+}
+.tsp-pattern [data-tsp-feedback]:empty,
+.tsp-pattern [data-tsp-validation]:empty {
+    display: none;
+}
+@media (max-width: 782px) {
+    .tsp-pattern .ta-example-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .tsp-pattern {
+        padding: 12px;
+    }
+}

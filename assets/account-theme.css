@@ -1,0 +1,54 @@
+/* One accent chosen in customer-panel setup, including dialogs moved to body. */
+body .tsa-addresses {
+    --tsa-address-accent: var(--tosee-accent, #c9360b);
+}
+body .tsa-addresses :is(a.tsa-add-address, .tsa-address-card footer > a) {
+    color: var(--tsa-address-accent) !important;
+}
+body .tsa-addresses button {
+    background: var(--tsa-bg, #fff) !important;
+    color: var(--tsa-address-accent) !important;
+    border: 1px solid var(--tsa-address-accent) !important;
+    box-shadow: none;
+}
+body .tsa-addresses button.tsa-address-primary {
+    background: var(--tsa-address-accent) !important;
+    color: #fff !important;
+}
+body .tsa-addresses .tsa-editor-heading button {
+    background: transparent !important;
+    color: var(--tsa-address-accent) !important;
+    border: 0 !important;
+}
+body .tsa-addresses .tsa-center-pin {
+    color: var(--tsa-address-accent);
+}
+body .tsa-addresses .tsa-center-pin span {
+    background: var(--tsa-address-accent);
+}
+body .tsa-addresses .leaflet-control-zoom a {
+    background: #fff !important;
+    color: #333 !important;
+}
+body :is(.tsa-favorite-button, [data-tsa-favorite]) {
+    background: var(--tosee-accent, #c9360b) !important;
+    border-color: var(--tosee-accent, #c9360b) !important;
+    color: #fff !important;
+}
+body.tosee-commerce-ui #ship-to-different-address {
+    display: none !important;
+}
+body.tosee-commerce-ui .tsc-single-address-note {
+    font-size: 13px;
+    color: var(--tsc-muted);
+}
+
+body.tosee-commerce-ui {
+    --tsc-primary: var(--tosee-accent) !important;
+    --tsc-ink: var(--tosee-text) !important;
+    --tsc-surface: var(--tosee-bg) !important;
+    --tsc-radius: var(--tosee-radius) !important;
+}
+body.tosee-commerce-ui .woocommerce :is(.button, input, select, textarea) {
+    border-radius: var(--tosee-radius) !important;
+}

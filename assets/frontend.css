@@ -1,0 +1,997 @@
+@font-face {
+    font-family: ToseeArad;
+    src: url("fonts/Arad-VF.ttf") format("truetype");
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: swap;
+}
+.ts-shell {
+    --ts-accent: #c43d1b;
+    --ts-radius: 24px;
+    --ts-font: inherit;
+    --ts-bg: #fff;
+    --ts-ink: #252932;
+    --ts-muted: #697383;
+    --ts-line: #e4e8ed;
+    --ts-input: #f7f8fa;
+    box-sizing: border-box;
+    display: flex;
+    max-width: 480px;
+    margin: 24px auto;
+    background: var(--ts-bg);
+    color: var(--ts-ink);
+    border: 1px solid var(--ts-line);
+    border-radius: var(--ts-radius);
+    box-shadow: 0 20px 70px #172a4210;
+    overflow: hidden;
+    font-family: var(--ts-font);
+    text-align: right;
+    line-height: 1.8;
+    font-size: 14px;
+}
+.ts-shell * {
+    box-sizing: border-box;
+}
+.ts-shell [hidden] {
+    display: none !important;
+}
+.ts-card {
+    padding: 36px;
+    flex: 1;
+    min-width: 0;
+}
+.ts-brand {
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--ts-line);
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: var(--ts-accent);
+    margin-bottom: 24px;
+}
+.ts-brand img {
+    max-width: 44px;
+    max-height: 44px;
+    object-fit: contain;
+}
+.ts-step-label {
+    font-size: 11px;
+    color: var(--ts-muted);
+    letter-spacing: 0.3px;
+}
+.ts-shell h2 {
+    color: var(--ts-ink);
+    font-family: inherit;
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+.ts-subtitle {
+    color: var(--ts-muted);
+    font-size: 13px;
+    margin: 0 0 24px;
+}
+.ts-auth label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 12px 0 7px;
+}
+.ts-shell input:not([type="checkbox"]),
+.ts-shell select {
+    width: 100%;
+    height: 52px;
+    border: 1px solid var(--ts-line);
+    border-radius: 12px;
+    background: var(--ts-input);
+    color: var(--ts-ink);
+    padding: 10px 14px;
+    font: inherit;
+    box-shadow: none;
+    outline: none;
+}
+.ts-shell input:focus,
+.ts-shell select:focus {
+    border-color: var(--ts-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ts-accent) 16%, transparent);
+}
+.ts-phone-wrap {
+    position: relative;
+}
+.ts-shell button {
+    font-family: inherit;
+    cursor: pointer;
+}
+.ts-shell .ts-primary {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: var(--ts-accent);
+    color: white;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 650;
+    min-height: 52px;
+    transition:
+        filter 0.2s,
+        transform 0.2s;
+}
+.ts-primary:hover {
+    filter: brightness(0.9);
+    transform: translateY(-1px);
+}
+.ts-shell button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+    transform: none;
+}
+.ts-message {
+    font-size: 12px;
+    color: var(--ts-muted);
+    min-height: 20px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+.ts-message.ts-error {
+    color: #d03838;
+}
+.ts-password {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ts-muted);
+    text-decoration: none;
+    margin-top: 18px;
+}
+.ts-password:hover {
+    color: var(--ts-accent);
+}
+.ts-foot {
+    border-top: 1px solid var(--ts-line);
+    margin-top: 28px;
+    padding-top: 16px;
+    color: var(--ts-muted);
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+.ts-foot span {
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+.ts-code {
+    text-align: center;
+    font-size: 24px !important;
+    letter-spacing: 8px;
+}
+.ts-code-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+}
+.ts-code-actions button {
+    border: 0;
+    background: transparent;
+    color: var(--ts-accent);
+    font-size: 12px;
+    padding: 4px 0;
+}
+.ts-field input[type="checkbox"] {
+    accent-color: var(--ts-accent);
+}
+.ts-field a {
+    font-size: 12px;
+    color: var(--ts-accent);
+    margin-inline-start: 10px;
+}
+.ts-theme-dark {
+    --ts-bg: #121b2a;
+    --ts-ink: #eef2f8;
+    --ts-muted: #a7b3c5;
+    --ts-line: #2d394c;
+    --ts-input: #192538;
+    box-shadow: 0 20px 65px #0c152330;
+}
+.ts-theme-dark .ts-message.ts-error {
+    color: #ffaca0;
+}
+.ts-theme-split {
+    max-width: 800px;
+}
+.ts-art {
+    display: none;
+    position: relative;
+    overflow: hidden;
+    min-width: 300px;
+    flex: 1;
+    background:
+        radial-gradient(ellipse at 20% 20%, #ffd9c2, transparent 60%),
+        linear-gradient(145deg, #f0e8db, #e5d4bd);
+    background-position: center;
+    background-size: cover;
+}
+.ts-theme-split .ts-art {
+    display: block;
+}
+.ts-orbit {
+    width: 370px;
+    height: 370px;
+    border: 1px solid #ac876e50;
+    border-radius: 50%;
+    position: absolute;
+    top: 10%;
+    right: -130px;
+    transform: rotate(-25deg) scaleX(0.7);
+}
+.ts-orbit.second {
+    top: 20%;
+    right: -50px;
+    transform: rotate(30deg) scaleX(0.7);
+}
+.ts-star {
+    position: absolute;
+    top: 38%;
+    left: 38%;
+    color: #a34329;
+    font-size: 100px;
+    line-height: 1;
+    filter: drop-shadow(0 14px 20px #a3432920);
+}
+.ts-art-name {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    color: #655040;
+    letter-spacing: 7px;
+    font-size: 13px;
+}
+.ts-dialog {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: min(840px, 96vw);
+    max-height: 94dvh;
+    overflow: auto;
+}
+.ts-dialog::backdrop {
+    background: #101a2c99;
+    backdrop-filter: blur(5px);
+}
+.ts-dialog .ts-shell {
+    margin: 0;
+}
+.ts-close {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    border: 0;
+    background: transparent;
+    font-size: 26px;
+    z-index: 2;
+    color: #7d8793;
+    cursor: pointer;
+}
+.ts-launch {
+    border: 0;
+    border-radius: 12px;
+    background: #c43d1b;
+    color: #fff;
+    padding: 12px 22px;
+    cursor: pointer;
+}
+.ts-checkout {
+    padding: 12px;
+    margin: 20px 0;
+    border: 1px solid #e4e8ed;
+    border-radius: 20px;
+}
+.ts-checkout > p {
+    font-size: 14px;
+    text-align: center;
+}
+.ts-signed {
+    padding: 12px;
+    border: 1px solid #e4e8ed;
+    border-radius: 12px;
+}
+.ts-shell :focus-visible,
+.ts-launch:focus-visible,
+.ts-close:focus-visible {
+    outline: 3px solid var(--ts-accent, #c43d1b);
+    outline-offset: 3px;
+}
+@media (max-width: 600px) {
+    .ts-card {
+        padding: 24px;
+    }
+    .ts-shell {
+        margin: 16px auto;
+    }
+    .ts-theme-split .ts-art {
+        display: none;
+    }
+    .ts-shell h2 {
+        font-size: 23px;
+    }
+    .ts-dialog {
+        width: 95vw;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ts-shell * {
+        transition: none !important;
+    }
+}
+
+.ts-auto-hint {
+    display: block;
+    margin-top: 8px;
+    color: var(--ts-muted);
+    font-size: 11px;
+}
+.ts-brand img {
+    max-height: 64px;
+    max-width: 84px;
+    object-fit: contain;
+}
+.ts-recovery-page {
+    font-family: ToseeArad, Tahoma, sans-serif;
+    background: #fffdfa;
+    padding: 24px;
+}
+.ts-recovery-page .ts-shell {
+    --ts-accent: #c43d1b;
+    --ts-font: ToseeArad, Tahoma, sans-serif;
+}
+.ts-stock {
+    padding: 20px;
+    margin-block: 18px;
+    border: 1px solid #e5ddd4;
+    border-radius: 16px;
+    background: #fffdfa;
+    font-family: ToseeArad, Tahoma, sans-serif;
+}
+.ts-stock[hidden] {
+    display: none;
+}
+.ts-stock h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+.ts-stock p {
+    font-size: 13px;
+    line-height: 1.9;
+}
+.ts-stock-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.ts-stock-cancel {
+    border: 1px solid #ddd;
+    background: transparent;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font: inherit;
+    cursor: pointer;
+}
+.ts-stock .ts-launch {
+    display: inline-block;
+    text-decoration: none;
+    font: inherit;
+}
+.ts-stock [role="status"] {
+    min-height: 20px;
+}
+.ts-stock button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.ts-captcha {
+    margin-top: 18px;
+}
+.ts-captcha > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.ts-captcha img {
+    width: 180px;
+    max-width: 65%;
+    height: 64px;
+    border-radius: 8px;
+}
+.ts-captcha button {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    padding: 7px;
+    cursor: pointer;
+}
+.ts-captcha[hidden] {
+    display: none !important;
+}
+.ts-stock dialog .ts-shell {
+    max-width: 760px;
+}
+.ts-stock dialog {
+    max-height: 90dvh;
+    overflow: auto;
+}
+.ts-stock dialog .ts-card {
+    min-width: 0;
+}
+
+/* Tosee 1.3.2 — Apple HIG principles adapted for an RTL web form. */
+.ts-shell {
+    --ts-bg: #fffdfa;
+    --ts-ink: #272426;
+    --ts-muted: #635e5b;
+    --ts-line: #dedbd6;
+    --ts-input: #f5f3ef;
+    max-width: 460px;
+    font-size: 1rem;
+    border-radius: var(--ts-radius, 24px);
+    box-shadow: 0 8px 32px #2724260b;
+    isolation: isolate;
+}
+.ts-shell .ts-card {
+    padding: 36px;
+    min-width: 0;
+}
+.ts-shell .ts-brand {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+    margin-bottom: 24px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.ts-shell .ts-brand img {
+    display: block !important;
+    width: 36px !important;
+    height: 36px !important;
+    max-width: 36px !important;
+    max-height: 36px !important;
+    object-fit: contain;
+}
+.ts-shell .ts-step-label {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    color: var(--ts-muted);
+    font-weight: 500;
+}
+.ts-shell h2 {
+    font-size: 1.65rem;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+    margin: 10px 0 8px;
+    line-height: 1.55;
+}
+.ts-shell .ts-subtitle {
+    font-size: 0.875rem;
+    line-height: 1.95;
+    margin-bottom: 24px;
+}
+.ts-shell .ts-auth label {
+    font-size: 0.875rem;
+    font-weight: 650;
+    margin: 18px 0 8px;
+    line-height: 1.7;
+}
+.ts-shell input:not([type="checkbox"]),
+.ts-shell select {
+    font-size: 1rem;
+    min-height: 52px;
+    height: auto;
+    line-height: 1.7;
+    padding: 12px 14px;
+    border: 1px solid var(--ts-line);
+    background: var(--ts-input);
+    border-radius: 12px;
+    transition:
+        border-color 0.16s,
+        box-shadow 0.16s;
+}
+.ts-shell input:not([type="checkbox"]):focus,
+.ts-shell select:focus {
+    border-color: var(--ts-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ts-accent) 15%, transparent);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+.ts-shell input[aria-invalid="true"] {
+    border-color: #b42318;
+    box-shadow: 0 0 0 1px #b42318;
+}
+.ts-shell .ts-phone-wrap input {
+    padding-left: 4.4em !important;
+}
+.ts-shell .ts-phone-prefix {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    pointer-events: none;
+    color: var(--ts-muted);
+    border-right: 1px solid var(--ts-line);
+    padding-right: 9px;
+}
+.ts-shell [data-ts-panel="phone"] > .ts-field-error {
+    display: block;
+    margin-top: 0.35em;
+    color: #a82c20;
+    font-size: 0.78rem;
+}
+.ts-shell .ts-help,
+.ts-shell .ts-auto-hint {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ts-muted);
+    line-height: 1.85;
+    margin-top: 8px;
+}
+.ts-shell .ts-code {
+    letter-spacing: 0.4em;
+    font-size: 1.6rem !important;
+    min-height: 64px;
+    font-variant-numeric: tabular-nums;
+    caret-color: var(--ts-accent);
+}
+.ts-shell .ts-code::placeholder {
+    letter-spacing: 0.3em;
+    opacity: 0.45;
+}
+.ts-shell .ts-code-recipient {
+    font-size: 0.8125rem;
+    color: var(--ts-muted);
+    line-height: 1.9;
+    margin: 10px 0;
+}
+.ts-shell .ts-code-recipient bdi {
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--ts-ink);
+}
+.ts-shell .ts-code-actions {
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+.ts-shell .ts-code-actions button {
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 0.8125rem;
+    color: var(--ts-ink);
+    background: transparent;
+}
+.ts-shell .ts-code-actions button:hover:not(:disabled) {
+    background: var(--ts-input);
+}
+.ts-shell .ts-code-actions button:disabled {
+    color: var(--ts-muted);
+    opacity: 0.65;
+    cursor: default;
+}
+.ts-shell .ts-message {
+    min-height: 0;
+    font-size: 0.8125rem;
+    line-height: 1.85;
+    padding: 0;
+    margin: 16px 0;
+    color: var(--ts-muted);
+}
+.ts-shell .ts-message:empty {
+    margin: 20px 0 0;
+}
+.ts-shell .ts-message.ts-error {
+    color: #a82c20;
+    background: #fff0ec;
+    border-radius: 10px;
+    border: 1px solid #f2c2b9;
+    padding: 10px 12px;
+}
+.ts-shell .ts-primary {
+    min-height: 52px;
+    font-size: 0.9375rem;
+    border-radius: 12px;
+    justify-content: center;
+    gap: 12px;
+    transform: none;
+    box-shadow: none;
+    position: relative;
+    transition:
+        filter 0.15s,
+        background 0.15s;
+}
+.ts-shell .ts-primary:hover:not(:disabled) {
+    filter: brightness(0.94);
+    transform: none;
+}
+.ts-shell .ts-primary:active:not(:disabled) {
+    filter: brightness(0.86);
+    transform: scale(0.995);
+}
+.ts-shell .ts-primary:disabled {
+    opacity: 0.72;
+    cursor: wait;
+}
+.ts-shell .ts-primary[aria-busy="true"]::after {
+    content: "";
+    width: 15px;
+    height: 15px;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: ts132-spin 0.8s linear infinite;
+}
+.ts-shell .ts-password {
+    font-size: 0.8125rem;
+    margin-top: 14px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ts-muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.ts-shell .ts-foot {
+    font-size: 0.6875rem;
+    line-height: 1.9;
+    color: var(--ts-muted);
+    margin-top: 20px;
+    padding-top: 16px;
+    display: block;
+    text-align: center;
+    letter-spacing: 0;
+}
+.ts-shell .ts-field input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+.ts-shell .ts-field:has(input[type="checkbox"]) {
+    padding-block: 6px;
+}
+.ts-shell.ts-theme-dark {
+    --ts-bg: #242224;
+    --ts-ink: #faf7f3;
+    --ts-muted: #c1bbb5;
+    --ts-line: #514b4d;
+    --ts-input: #312e30;
+    color-scheme: dark;
+    box-shadow: 0 8px 32px #17151720;
+}
+.ts-theme-dark .ts-message.ts-error {
+    background: #432925;
+    border-color: #835044;
+    color: #ffd3c9;
+}
+.ts-shell.ts-theme-split {
+    max-width: 800px;
+}
+.ts-shell .ts-art {
+    min-width: 280px;
+    background: linear-gradient(155deg, #f2e4d6, #e3d1c0);
+    background-size: cover;
+    background-position: center;
+}
+.ts-shell .ts-art-name {
+    display: none;
+}
+.ts-shell .ts-star {
+    font-size: 64px;
+    color: #a84826;
+    filter: none;
+}
+.ts-shell .ts-orbit {
+    border-color: #a8764a40;
+    animation: none;
+}
+.ts-shell :is(button, a, input, select):focus-visible,
+.ts-launch:focus-visible,
+.ts-close:focus-visible {
+    outline: 3px solid var(--ts-accent, #c9360b);
+    outline-offset: 3px;
+}
+.ts-dialog {
+    max-width: min(820px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    border-radius: 24px;
+    margin: auto;
+    box-shadow: 0 20px 80px #17151735;
+}
+.ts-dialog::backdrop {
+    background: #26242670;
+    backdrop-filter: blur(4px);
+}
+.ts-dialog .ts-shell {
+    margin: 0;
+}
+.ts-dialog .ts-close {
+    position: absolute;
+    inset-inline-end: 10px;
+    left: auto;
+    top: 10px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    line-height: 1;
+    border: 0;
+    border-radius: 50%;
+    background: #f5f3ef;
+    color: #514b4d;
+}
+.ts-dialog .ts-close:hover {
+    background: #eae6df;
+}
+.ts-launch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: inherit;
+    background: var(--ts-btn-bg, #272426);
+    color: var(--ts-btn-text, #fffdfa);
+    min-height: 48px;
+    padding: 11px 22px;
+    border-radius: var(--ts-btn-radius, 12px);
+    border: 1px solid var(--ts-btn-border, #272426);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.15s,
+        filter 0.15s;
+}
+.ts-launch:hover {
+    background: var(--ts-btn-hover, #3d3735);
+    color: var(--ts-btn-hover-text, #fffdfa);
+    text-decoration: none;
+}
+.ts-launch:active {
+    filter: brightness(0.86);
+}
+.ts-account-menu {
+    position: relative;
+    display: inline-block;
+    z-index: 30;
+}
+.ts-account-menu > .ts-launch {
+    gap: 9px;
+}
+.ts-account-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    inset-inline-start: 0;
+    z-index: 52;
+    display: grid;
+    min-width: 230px;
+    padding: 8px;
+    border: 1px solid #e8e0d7;
+    border-radius: 18px;
+    background: #fffdfa;
+    box-shadow: 0 16px 46px #251b1625;
+}
+.ts-account-panel[hidden] {
+    display: none;
+}
+.ts-account-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 9px 13px;
+    border-radius: 11px;
+    color: #272426;
+    text-decoration: none;
+}
+.ts-account-panel a:hover,
+.ts-account-panel a:focus-visible {
+    background: #f4eee8;
+    color: #b83812;
+}
+.ts-account-panel a:focus-visible {
+    outline: 3px solid #c9360b;
+    outline-offset: 2px;
+}
+.ts-dialog::backdrop {
+    background: #26242670;
+    backdrop-filter: blur(5px);
+}
+.ts-stock {
+    background: #fffdfa;
+    border-color: #dedbd6;
+    border-radius: 16px;
+}
+@keyframes ts132-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@media (max-width: 600px) {
+    .ts-shell .ts-card {
+        padding: 28px 22px;
+    }
+    .ts-shell {
+        margin: 16px auto;
+        width: 100%;
+        max-width: 460px;
+    }
+    .ts-shell h2 {
+        font-size: 1.5rem;
+    }
+    .ts-theme-split .ts-art {
+        display: none;
+    }
+    .ts-dialog {
+        width: calc(100vw - 24px);
+    }
+    .ts-shell .ts-code {
+        letter-spacing: 0.32em;
+    }
+    .ts-shell .ts-brand {
+        margin-bottom: 20px;
+    }
+}
+@media (prefers-contrast: more) {
+    .ts-shell {
+        --ts-muted: var(--ts-ink);
+        --ts-line: var(--ts-ink);
+    }
+    .ts-shell .ts-primary {
+        outline: 1px solid var(--ts-ink);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ts-shell *,
+    .ts-shell *::before,
+    .ts-shell *::after,
+    .ts-dialog,
+    .ts-launch {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    .ts-shell .ts-primary[aria-busy="true"]::after {
+        border-style: dotted;
+    }
+}
+
+.ts-shell input::placeholder {
+    color: var(--ts-muted);
+    opacity: 0.9;
+}
+.ts-shell .ts-progress {
+    height: 5px;
+    margin: 10px 0 18px;
+    border-radius: 99px;
+    background: var(--ts-line);
+    overflow: hidden;
+    --ts-progress: 33.333%;
+}
+.ts-shell .ts-progress span {
+    display: block;
+    width: var(--ts-progress);
+    height: 100%;
+    background: var(--ts-accent);
+    border-radius: inherit;
+    transition: width 0.2s ease;
+}
+.ts-shell .ts-field-error {
+    display: block;
+    margin: 7px 0 0;
+    color: #a82c20;
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+.ts-shell .ts-retry {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    margin: 0 0 12px;
+    padding: 6px 12px;
+    border: 1px solid var(--ts-line);
+    border-radius: 10px;
+    background: var(--ts-input);
+    color: var(--ts-ink);
+    font: inherit;
+    font-size: 0.82rem;
+}
+.ts-shell .ts-retry[hidden] {
+    display: none !important;
+}
+.ts-shell .ts-phone-wrap .ts-field-error {
+    position: static;
+    transform: none;
+    border: 0;
+    padding: 0;
+    color: #a82c20;
+    font-size: 0.78rem;
+}
+.ts-theme-dark .ts-field-error {
+    color: #ffaca0;
+}
+@media (prefers-reduced-motion: reduce) {
+    .ts-shell .ts-progress span {
+        transition: none;
+    }
+}
+/* Preserve the selected form font when a theme supplies heading typography. */
+.ts-shell h1,
+.ts-shell h2,
+.ts-shell h3,
+.ts-shell h4,
+.ts-shell label,
+.ts-shell button,
+.ts-shell input,
+.ts-shell select {
+    font-family: var(--ts-font, ToseeArad, Tahoma, sans-serif) !important;
+}
+
+.ts-account-panel a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.ts-account-panel .tsa-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.ts-shell .ts-number-review {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-block: 12px 18px;
+}
+.ts-shell .ts-number-review .ts-code-recipient {
+    margin: 0;
+    flex: 1;
+    min-width: 180px;
+}
+.ts-shell button.ts-change-phone {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--ts-line);
+    border-radius: 10px;
+    background: var(--ts-bg);
+    color: var(--ts-ink);
+    font: inherit;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+.ts-shell button.ts-change-phone:hover:not(:disabled) {
+    background: var(--ts-input);
+}
+
+.ts-checkout-dialog::backdrop {
+    backdrop-filter: none;
+}
+.ts-checkout-dialog .ts-shell {
+    width: min(460px, calc(100vw - 24px));
+}
+.ts-checkout-dialog .ts-art {
+    display: none;
+}

@@ -1,0 +1,139 @@
+.tscal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    position: relative;
+    direction: rtl;
+    max-width: 100%;
+    font: inherit;
+    box-sizing: border-box;
+}
+.tscal > input {
+    flex: 1 1 170px;
+    min-width: 0;
+    width: auto !important;
+    font: inherit;
+    padding: 9px;
+    border: 1px solid #ccd0d4;
+    border-radius: var(--tosee-radius, 8px);
+}
+.tscal button {
+    font: inherit;
+    cursor: pointer;
+    padding: 7px 10px;
+    border: 1px solid #ccd0d4;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--tosee-accent, #334155);
+    box-shadow: none;
+}
+.tscal button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.tscal :is(input, button, select):focus-visible {
+    outline: 2px solid var(--tosee-accent, #2563eb);
+    outline-offset: 2px;
+}
+.tscal-popup {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 100%;
+    z-index: 100010;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    padding: 12px;
+    background: #fff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px #0002;
+    box-sizing: border-box;
+}
+.tscal-popup[hidden] {
+    display: none !important;
+}
+.tscal-head {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: space-between;
+}
+.tscal-head button {
+    font-size: 11px;
+    padding: 5px;
+}
+.tscal-head select {
+    width: auto !important;
+    min-width: 0;
+    font: inherit;
+    padding: 3px;
+}
+.tscal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+    text-align: center;
+    margin: 10px 0;
+}
+.tscal-grid span {
+    font-size: 12px;
+}
+.tscal-grid button {
+    padding: 6px 0;
+    min-width: 0;
+    width: 100%;
+}
+.tscal-grid [aria-current="date"] {
+    background: var(--tosee-accent, #2563eb);
+    color: #fff;
+}
+.tscal-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+}
+.tscal-error {
+    display: block;
+    flex-basis: 100%;
+    color: #b91c1c;
+}
+.tscal-error:empty {
+    display: none;
+}
+.tscal-popup label {
+    font: inherit;
+}
+.tscal-popup input[type="time"] {
+    width: auto !important;
+    min-width: 0;
+    direction: ltr;
+}
+.tscal-popup * {
+    box-sizing: border-box;
+}
+
+.tscal .tscal-popup button {
+    background: #fff;
+    color: var(--tosee-accent, #334155);
+}
+.tscal .tscal-grid [aria-current="date"] {
+    background: var(--tosee-accent, #2563eb);
+    color: #fff;
+}
+
+.tscal-popup[popover] {
+    position: fixed;
+    inset-inline-end: auto;
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    direction: rtl;
+    font: inherit;
+}
+.tscal-popup:not([popover]) {
+    position: static;
+    flex-basis: 100%;
+    max-width: 100%;
+}

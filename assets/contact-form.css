@@ -1,0 +1,109 @@
+.tosee-contact-form {
+    --tcf-gap: 1rem;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: right;
+    font-family: inherit;
+}
+.tosee-contact-form [hidden] {
+    display: none !important;
+}
+.tosee-contact-form .tosee-contact-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--tcf-gap);
+}
+.tosee-contact-form .tosee-contact-field {
+    grid-column: span 2;
+    min-width: 0;
+}
+.tosee-contact-form .tosee-contact-field[data-width="50"] {
+    grid-column: span 1;
+}
+.tosee-contact-form .tosee-contact-label {
+    display: block;
+    margin: 0 0 0.35rem;
+    font-size: 0.92em;
+    font-weight: 600;
+}
+.tosee-contact-form .tosee-contact-control {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 0.65em 0.8em;
+    margin: 0;
+    border: 1px solid #d3dae3;
+    border-radius: 9px;
+    background: #fff;
+    color: #181c25;
+    font: inherit;
+    box-shadow: none;
+}
+.tosee-contact-form .tosee-contact-control:focus {
+    outline: 2px solid #3d638e;
+    outline-offset: 2px;
+}
+.tosee-contact-form .tosee-contact-control[aria-invalid="true"] {
+    border-color: #a12627;
+}
+.tosee-contact-form .tosee-contact-phone {
+    position: relative;
+}
+.tosee-contact-form .tosee-contact-phone .tosee-contact-control {
+    padding-left: 3.6em;
+}
+.tosee-contact-form .tosee-contact-prefix {
+    position: absolute;
+    left: 0.9em;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    border-right: 1px solid #d3dae3;
+    padding-right: 0.45em;
+    font-size: 0.88em;
+    color: #526271;
+}
+.tosee-contact-form .tosee-contact-actions {
+    display: grid;
+    justify-items: start;
+    gap: 0.55rem;
+    margin-top: var(--tcf-gap);
+}
+.tosee-contact-form .tosee-contact-submit {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    min-height: 44px;
+    padding: 0.6em 1.35em;
+    background: #27364d;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+.tosee-contact-form .tosee-contact-submit:hover {
+    background: #142031;
+}
+.tosee-contact-form .tosee-contact-submit:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+.tosee-contact-form .tosee-contact-status {
+    margin: 0;
+    color: #236341;
+    font-size: 0.92em;
+}
+.tosee-contact-form .tosee-contact-status.is-error {
+    color: #a12627;
+}
+.tosee-contact-form .tosee-contact-trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+@media (max-width: 600px) {
+    .tosee-contact-form .tosee-contact-field[data-width="50"] {
+        grid-column: span 2;
+    }
+}

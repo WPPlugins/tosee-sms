@@ -1,0 +1,1051 @@
+body.tosee-account-ui .woocommerce-MyAccount-navigation {
+    background: var(--tsa-bg);
+    border: 1px solid var(--tsa-line);
+    border-radius: var(--tsa-radius);
+    padding: 12px;
+    color: var(--tsa-text);
+}
+body.tosee-account-ui .woocommerce-MyAccount-navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+body.tosee-account-ui .woocommerce-MyAccount-navigation a {
+    display: block;
+    padding: 12px 16px;
+    color: var(--tsa-text);
+    text-decoration: none;
+    border-radius: var(--tsa-radius);
+    overflow-wrap: anywhere;
+}
+body.tosee-account-ui .woocommerce-MyAccount-navigation a:hover {
+    outline: 1px solid var(--tsa-accent);
+}
+body.tosee-account-ui .woocommerce-MyAccount-content {
+    background: var(--tsa-bg);
+    color: var(--tsa-text);
+    border: 1px solid var(--tsa-line);
+    border-radius: var(--tsa-radius);
+    padding: 24px;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+body.tosee-account-ui .woocommerce-MyAccount-content :is(h1, h2, h3, h4, h5, h6, legend, label) {
+    color: inherit;
+}
+body.tosee-account-ui
+    .woocommerce-MyAccount-content
+    :is(
+        input:not([type]),
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        input[type="search"],
+        input[type="url"],
+        select,
+        textarea
+    ) {
+    background: var(--tsa-bg);
+    color: var(--tsa-text);
+    border: 1px solid var(--tsa-line);
+}
+body.tosee-account-ui .woocommerce-MyAccount-content :is(input, textarea)::placeholder {
+    color: var(--tsa-muted);
+    opacity: 1;
+}
+body.tosee-account-ui .woocommerce-MyAccount-content table.shop_table thead {
+    background: var(--tsa-surface);
+    color: var(--tsa-text);
+}
+body.tosee-account-ui .woocommerce-MyAccount-navigation a:focus-visible {
+    outline: 3px solid var(--tsa-accent);
+    outline-offset: 2px;
+}
+@media (max-width: 768px) {
+    body.tosee-account-ui .woocommerce-MyAccount-navigation,
+    body.tosee-account-ui .woocommerce-MyAccount-content {
+        float: none;
+        width: 100%;
+        margin-bottom: 16px;
+    }
+    body.tosee-account-ui .woocommerce-MyAccount-content {
+        padding: 16px;
+    }
+}
+body.tosee-account-ui .woocommerce-MyAccount-navigation {
+    box-sizing: border-box;
+    width: 25%;
+    float: right;
+}
+body.tosee-account-ui .woocommerce-MyAccount-content {
+    width: 72%;
+    float: left;
+    min-height: 280px;
+}
+@media (max-width: 768px) {
+    body.tosee-account-ui .woocommerce-MyAccount-navigation,
+    body.tosee-account-ui .woocommerce-MyAccount-content {
+        float: none;
+        width: 100%;
+    }
+}
+@font-face {
+    font-family: ToseeAccount;
+    src: url("fonts/Arad-VF.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+body.tosee-account-ui .woocommerce-MyAccount-navigation,
+body.tosee-account-ui .woocommerce-MyAccount-content {
+    font-family: ToseeAccount, Tahoma, sans-serif;
+}
+
+/* Customer account experience */
+body.tosee-account-ui .tsa-home {
+    gap: 24px;
+    color: var(--tsa-text);
+    font-family: ToseeAccount, Tahoma, sans-serif;
+}
+body.tosee-account-ui .tsa-home-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+body.tosee-account-ui .tsa-home-head > div > span {
+    font-size: 13px;
+    color: var(--tsa-muted);
+}
+body.tosee-account-ui .tsa-home-head h2 {
+    margin: 4px 0;
+    font-size: clamp(23px, 3vw, 32px);
+}
+body.tosee-account-ui .tsa-inbox-shortcut {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid var(--tsa-line);
+    border-radius: 14px;
+    color: var(--tsa-text);
+    text-decoration: none;
+}
+body.tosee-account-ui .tsa-inbox-shortcut b {
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--tsa-accent);
+    color: #fff;
+    font-size: 12px;
+}
+body.tosee-account-ui .tsa-home-overview {
+    display: grid;
+    grid-template-columns: minmax(260px, 1.2fr) minmax(220px, 1fr);
+    gap: 16px;
+}
+body.tosee-account-ui .tsa-promo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 225px;
+    padding: 22px;
+    border-radius: var(--tsa-radius);
+    background: linear-gradient(135deg, #0d9488, #117e96);
+    color: #fff;
+    box-shadow: 0 12px 28px #117e9624;
+}
+body.tosee-account-ui .tsa-promo h3 {
+    margin: 8px 0;
+    font-size: 20px;
+    color: #fff;
+}
+body.tosee-account-ui .tsa-promo p {
+    margin: 0;
+    line-height: 1.9;
+    color: #effffc;
+}
+body.tosee-account-ui .tsa-promo-mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: #ffffff25;
+    font-size: 24px;
+}
+body.tosee-account-ui .tsa-coupon-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+body.tosee-account-ui .tsa-coupon-row code {
+    padding: 11px 15px;
+    border: 1px dashed #ffffffa8;
+    border-radius: 11px;
+    background: #ffffff18;
+    color: #fff;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+body.tosee-account-ui .tsa-coupon-row .button {
+    border-color: #fff;
+    background: #fff;
+    color: #116c6a;
+}
+body.tosee-account-ui .tsa-coupon-row [role="status"] {
+    font-size: 12px;
+}
+body.tosee-account-ui .tsa-promo-link {
+    align-self: flex-start;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+body.tosee-account-ui .tsa-home-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+body.tosee-account-ui .tsa-home-stats article {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--tsa-line);
+    border-radius: 16px;
+    background: var(--tsa-bg);
+}
+body.tosee-account-ui .tsa-home-stats article > span {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: var(--tsa-surface);
+    color: var(--tsa-accent);
+    font-size: 20px;
+}
+body.tosee-account-ui .tsa-home-stats strong {
+    font-size: 22px;
+}
+body.tosee-account-ui .tsa-home-stats small {
+    color: var(--tsa-muted);
+}
+body.tosee-account-ui .tsa-empty {
+    padding: 20px;
+    border: 1px dashed var(--tsa-line);
+    border-radius: 14px;
+    color: var(--tsa-muted);
+}
+body.tosee-account-ui .tsa-order-mini {
+    display: grid;
+    gap: 4px;
+}
+body.tosee-account-ui .tsa-home-orders article > strong {
+    white-space: nowrap;
+}
+body.tosee-account-ui .tsa-order-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 4px 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--tsa-line);
+}
+body.tosee-account-ui .tsa-order-filters a {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 11px;
+    color: var(--tsa-muted);
+    text-decoration: none;
+}
+body.tosee-account-ui .tsa-order-filters a[aria-current="page"] {
+    background: var(--tsa-selected);
+    color: var(--tsa-accent);
+    font-weight: 700;
+}
+body.tosee-account-ui .tsa-order-filters span {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--tsa-surface);
+    font-size: 12px;
+}
+body.tosee-account-ui .tsa-inbox-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+body.tosee-account-ui .tsa-inbox-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+body.tosee-account-ui .tsa-inbox-filters button {
+    border: 1px solid var(--tsa-line);
+    border-radius: 11px;
+    background: transparent;
+    padding: 8px 12px;
+    font: inherit;
+    color: var(--tsa-text);
+    cursor: pointer;
+}
+body.tosee-account-ui .tsa-inbox-filters button[aria-pressed="true"] {
+    border-color: var(--tsa-text);
+    background: #30272a;
+    color: #fff;
+}
+body.tosee-account-ui .tsa-notice-list {
+    display: grid;
+    border: 1px solid var(--tsa-line);
+    border-radius: 14px;
+    overflow: hidden;
+}
+body.tosee-account-ui .tsa-notice {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--tsa-line);
+    background: var(--tsa-bg);
+}
+body.tosee-account-ui .tsa-notice:nth-child(even) {
+    background: var(--tsa-bg);
+}
+body.tosee-account-ui .tsa-notice:last-child {
+    border-bottom: 0;
+}
+body.tosee-account-ui .tsa-notice.is-unread {
+    box-shadow: inset -3px 0 var(--tsa-accent);
+}
+body.tosee-account-ui .tsa-notice-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff1e2;
+    color: var(--tsa-accent);
+    font-weight: 700;
+}
+body.tosee-account-ui .tsa-notice h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+}
+body.tosee-account-ui .tsa-notice p {
+    margin: 0 0 7px;
+    color: var(--tsa-muted);
+    line-height: 1.8;
+}
+body.tosee-account-ui .tsa-notice small {
+    color: var(--tsa-muted);
+}
+body.tosee-account-ui .tsa-notice > a {
+    align-self: center;
+    color: var(--tsa-accent);
+    white-space: nowrap;
+    text-decoration: none;
+    font-weight: 600;
+}
+body.tosee-account-ui .tsa-notice[hidden] {
+    display: none;
+}
+body.tosee-account-ui .tsa-survey {
+    padding: 20px;
+    border: 1px solid var(--tsa-line);
+    border-radius: 16px;
+    background: var(--tsa-surface);
+    box-shadow: 0 10px 24px #39234b0b;
+}
+body.tosee-account-ui .tsa-survey h3 {
+    margin: 0 0 6px;
+}
+body.tosee-account-ui .tsa-survey > p {
+    color: var(--tsa-muted);
+}
+body.tosee-account-ui .tsa-scores {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(28px, 1fr));
+    gap: 5px;
+    margin: 14px 0;
+}
+body.tosee-account-ui .tsa-scores button {
+    min-height: 42px;
+    border: 1px solid var(--tsa-line);
+    border-radius: 9px;
+    background: var(--tsa-bg);
+    color: var(--tsa-text);
+    font: inherit;
+    cursor: pointer;
+}
+body.tosee-account-ui .tsa-scores button[aria-pressed="true"] {
+    background: var(--tsa-accent);
+    border-color: var(--tsa-accent);
+    color: #fff;
+}
+body.tosee-account-ui .tsa-survey [data-reason-wrap] {
+    display: grid;
+    gap: 7px;
+    margin: 12px 0;
+}
+body.tosee-account-ui .tsa-survey textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 10px;
+    padding: 10px;
+}
+body.tosee-account-ui .tsa-survey-submit {
+    margin-top: 8px;
+}
+body.tosee-account-ui .tsa-survey-success {
+    padding: 16px;
+    border-radius: 12px;
+    background: #e8f7ed;
+    color: #167b3d;
+    font-weight: 700;
+}
+body.tosee-account-ui .tsa-profile {
+    margin: 24px 0;
+    padding: 18px;
+    border: 1px solid var(--tsa-line);
+    border-radius: 14px;
+}
+body.tosee-account-ui .tsa-profile legend {
+    padding: 0 8px;
+    font-weight: 700;
+}
+body.tosee-account-ui .tsa-profile-field[hidden] {
+    display: none;
+}
+body.tosee-account-ui .tsa-profile > p:not(.form-row) {
+    font-size: 13px;
+    color: var(--tsa-muted);
+}
+body.tosee-account-ui .tsa-finance,
+body.tosee-account-ui .tsa-accessibility,
+.tsa-order-review {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid #e9e2da;
+    border-radius: 14px;
+}
+body.tosee-account-ui .tsa-finance form {
+    display: grid;
+    gap: 10px;
+    max-width: 460px;
+}
+body.tosee-account-ui .tsa-accessibility form > label {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    margin: 7px 0;
+}
+body.tosee-account-ui .tsa-product-reviews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+body.tosee-account-ui .tsa-product-reviews a {
+    padding: 9px 12px;
+    border: 1px solid var(--tsa-line);
+    border-radius: 10px;
+    color: var(--tsa-accent);
+    text-decoration: none;
+}
+body.tosee-account-ui .tsa-order-timeline {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 14px 0;
+    padding: 0;
+}
+body.tosee-account-ui .tsa-order-timeline li {
+    display: grid;
+    gap: 3px;
+    min-width: 110px;
+    padding: 10px 12px;
+    border-inline-start: 3px solid #61a96b;
+    border-radius: 0 9px 9px 0;
+    background: var(--tsa-surface);
+}
+body.tosee-account-ui .tsa-order-timeline small {
+    color: var(--tsa-muted);
+}
+body.tosee-account-ui .tsa-tracking-code {
+    padding: 11px;
+    border-radius: 10px;
+    background: var(--tsa-surface);
+}
+body.tosee-account-ui .tsa-return-form {
+    display: grid;
+    gap: 9px;
+    max-width: 580px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--tsa-line);
+}
+body.tosee-account-ui .tsa-return-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+}
+body.tosee-account-ui .tsa-return-form small {
+    color: var(--tsa-muted);
+}
+body.tosee-account-ui .tsa-return-status {
+    padding: 12px;
+    border-radius: 11px;
+    background: #edf7ef;
+    color: #276537;
+}
+body.tsa-pref-large_text.tosee-account-ui .woocommerce-MyAccount-content {
+    font-size: 1.12em;
+}
+body.tsa-pref-mobility.tosee-account-ui .woocommerce-MyAccount-content a,
+body.tsa-pref-mobility.tosee-account-ui .woocommerce-MyAccount-content button {
+    min-height: 46px;
+    padding-block: 11px;
+}
+body.tsa-pref-reduce_motion.tosee-account-ui *,
+body.tsa-pref-reduce_motion.tosee-account-ui *::before,
+body.tsa-pref-reduce_motion.tosee-account-ui *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+}
+@media (max-width: 760px) {
+    body.tosee-account-ui .tsa-home-overview {
+        grid-template-columns: 1fr;
+    }
+    body.tosee-account-ui .tsa-notice {
+        grid-template-columns: 38px minmax(0, 1fr);
+    }
+    body.tosee-account-ui .tsa-notice > a {
+        grid-column: 2;
+    }
+    body.tosee-account-ui .tsa-scores {
+        gap: 3px;
+    }
+    body.tosee-account-ui .tsa-scores button {
+        min-height: 36px;
+        padding: 2px;
+    }
+    body.tosee-account-ui .tsa-home-stats article {
+        padding: 12px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.tosee-account-ui * {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body.tosee-account-ui .tsa-home {
+    padding: 12px 0 24px;
+}
+body.tosee-account-ui .tsa-home h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    margin: 8px 0;
+}
+body.tosee-account-ui .tsa-home-eyebrow {
+    color: var(--tsa-accent);
+}
+body.tosee-account-ui .tsa-home-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+body.tosee-account-ui .tsa-home-links a {
+    padding: 10px 16px;
+    border: 1px solid var(--tsa-accent);
+    color: var(--tsa-accent);
+    border-radius: 10px;
+    text-decoration: none;
+}
+body.tosee-account-ui .tsa-home-links a:focus-visible {
+    outline: 3px solid var(--tsa-accent);
+    outline-offset: 3px;
+}
+body.tosee-account-ui .tsa-home {
+    display: grid;
+    gap: 24px;
+}
+body.tosee-account-ui .tsa-home-hero {
+    background: var(--tsa-surface);
+    border-radius: var(--tsa-radius);
+    padding: 22px;
+}
+body.tosee-account-ui .tsa-home-section {
+    padding: 0 0 14px;
+}
+body.tosee-account-ui .tsa-home-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+body.tosee-account-ui .tsa-home-section h3 {
+    margin: 0 0 14px;
+}
+body.tosee-account-ui .tsa-home-orders {
+    display: grid;
+    gap: 10px;
+}
+body.tosee-account-ui .tsa-home-orders article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--tsa-line);
+    border-radius: 12px;
+}
+body.tosee-account-ui .tsa-home-orders article div {
+    display: grid;
+    gap: 4px;
+}
+body.tosee-account-ui .tsa-home-orders small {
+    color: var(--tsa-muted);
+}
+body.tosee-account-ui .tsa-home-orders a {
+    white-space: nowrap;
+}
+@media (max-width: 600px) {
+    body.tosee-account-ui .tsa-home-orders article {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+body.tosee-account-ui .tsa-customer-identity {
+    display: flex;
+    align-items: center;
+    gap: 9px 16px;
+    flex-wrap: wrap;
+    padding: 10px 13px;
+    border: 1px solid var(--tsa-line);
+    border-radius: 12px;
+    background: var(--tsa-bg);
+}
+body.tosee-account-ui .tsa-customer-identity > span:first-child {
+    font-weight: 700;
+}
+body.tosee-account-ui .tsa-customer-identity > span:last-child {
+    color: var(--tsa-muted);
+}
+body.tosee-account-ui .tsa-customer-identity .tsa-verified {
+    color: #247943;
+}
+body.tosee-account-ui .tsa-notice-image {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--tsa-surface);
+}
+.tsa-favorite-toggle,
+.tsa-favorite-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #c9360b;
+    border-radius: 10px;
+    background: #fffdfa;
+    color: #b8320b;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
+.tsa-favorite-toggle[aria-pressed="true"] {
+    background: #fff4ef;
+}
+.tsa-favorite-toggle:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+.tsa-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
+}
+.tsa-product-card {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--tsa-line, #e8e3dd);
+    border-radius: 14px;
+    background: var(--tsa-bg, #fff);
+}
+.tsa-product-card-image img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+}
+.tsa-product-card > div {
+    display: grid;
+    gap: 7px;
+}
+.tsa-product-card-title {
+    text-decoration: none;
+    font-weight: 600;
+}
+.tsa-product-card-price {
+    color: var(--tsa-muted, #615951);
+}
+.tsa-review-history {
+    display: grid;
+    gap: 12px;
+}
+.tsa-review-history article,
+.tsa-security section {
+    padding: 16px;
+    border: 1px solid var(--tsa-line, #e8e3dd);
+    border-radius: 12px;
+    background: var(--tsa-bg, #fff);
+}
+.tsa-review-history article > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+.tsa-review-history small {
+    display: block;
+    color: var(--tsa-muted, #706962);
+}
+.tsa-review-history article > span {
+    color: #bf7610;
+}
+.tsa-security {
+    display: grid;
+    gap: 14px;
+}
+.tsa-security h3 {
+    margin-top: 0;
+}
+.tsa-security form {
+    margin: 12px 0;
+}
+
+/* Explicit hidden state must win over component grid rules. */
+body.tosee-account-ui .tsa-survey [hidden] {
+    display: none !important;
+}
+body.tosee-account-ui .tsa-address-book .tsa-product-card {
+    padding: 18px;
+    display: block;
+}
+body.tosee-account-ui .tsa-address-book form .form-row input,
+body.tosee-account-ui .tsa-address-book form .form-row select {
+    width: 100%;
+    box-sizing: border-box;
+}
+body.tosee-account-ui .tsa-address-book .tsa-product-card form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+@media (max-width: 480px) {
+    body.tosee-account-ui .tsa-scores {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+body.tosee-account-ui {
+    --tsa-accent: #c9360b;
+    --tsa-bg: #fffdfa;
+    --tsa-text: #272426;
+    --tsa-radius: 14px;
+    --tsa-line: var(--tsa-text);
+    --tsa-muted: var(--tsa-text);
+    --tsa-surface: var(--tsa-bg);
+    --tsa-selected: var(--tsa-bg);
+}
+@supports (color: color-mix(in srgb, black, white)) {
+    body.tosee-account-ui {
+        --tsa-line: color-mix(in srgb, var(--tsa-text) 18%, var(--tsa-bg));
+        --tsa-muted: color-mix(in srgb, var(--tsa-text) 76%, var(--tsa-bg));
+        --tsa-surface: color-mix(in srgb, var(--tsa-text) 5%, var(--tsa-bg));
+        --tsa-selected: color-mix(in srgb, var(--tsa-text) 9%, var(--tsa-bg));
+    }
+    body.tsa-pref-high_contrast.tosee-account-ui {
+        --tsa-line: color-mix(in srgb, var(--tsa-text) 48%, var(--tsa-bg));
+        --tsa-muted: var(--tsa-text);
+    }
+}
+body.tosee-account-ui .woocommerce-MyAccount-content .button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid var(--tsa-line);
+    border-radius: 12px;
+    background: var(--tsa-accent);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+body.tosee-account-ui .woocommerce-MyAccount-content .button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+body.tosee-account-ui .woocommerce-MyAccount-content .button:focus-visible {
+    outline: 3px solid var(--tsa-accent);
+    outline-offset: 3px;
+}
+body.tosee-account-ui .tsa-address-book #tsa-address-form {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid var(--tsa-line);
+    border-radius: var(--tsa-radius);
+}
+body.tosee-account-ui .tsa-address-book .form-row label,
+body.tosee-account-ui .tsa-finance .form-row label {
+    display: block;
+    margin-bottom: 6px;
+}
+body.tosee-account-ui .tsa-address-book input,
+body.tosee-account-ui .tsa-address-book select,
+body.tosee-account-ui .tsa-finance input {
+    min-height: 46px;
+    border: 1px solid var(--tsa-line);
+    border-radius: 10px;
+    padding: 8px 12px;
+    max-width: 100%;
+    font: inherit;
+}
+
+body.tosee-account-ui .tsa-phone-change {
+    display: grid;
+    gap: 16px;
+    max-width: 520px;
+}
+body.tosee-account-ui .tsa-phone-change label {
+    display: grid;
+    gap: 8px;
+}
+body.tosee-account-ui .tsa-phone-change input {
+    font: inherit;
+    border: 1px solid var(--tsa-line);
+    padding: 12px;
+    border-radius: 12px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+body.tosee-account-ui .tsa-phone-change [hidden] {
+    display: none !important;
+}
+
+/* Account layout: compact navigation, clear sections and readable order states. */
+body.tosee-account-ui .woocommerce-MyAccount-navigation {
+    padding: 8px 16px;
+}
+body.tosee-account-ui .woocommerce-MyAccount-navigation li + li {
+    border-top: 1px solid var(--tsa-line);
+}
+body.tosee-account-ui .woocommerce-MyAccount-navigation a {
+    position: relative;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 0;
+    font-weight: 600;
+}
+body.tosee-account-ui .woocommerce-MyAccount-navigation .is-active a {
+    background: var(--tsa-selected);
+    color: var(--tsa-text);
+}
+body.tosee-account-ui .woocommerce-MyAccount-navigation .is-active a:before {
+    content: "";
+    position: absolute;
+    inset-block: 10px;
+    inset-inline-start: -16px;
+    width: 3px;
+    background: var(--tsa-accent);
+    border-radius: 3px;
+}
+body.tosee-account-ui .tsa-order-filters {
+    gap: 4px;
+    border-bottom: 1px solid var(--tsa-line);
+    padding: 0;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+}
+body.tosee-account-ui .tsa-order-filters a {
+    flex: none;
+    border-radius: 0;
+    padding: 14px 16px;
+    white-space: nowrap;
+}
+body.tosee-account-ui .tsa-order-filters a[aria-current="page"] {
+    background: transparent;
+    border-bottom: 3px solid var(--tsa-accent);
+}
+body.tosee-account-ui .tsa-notice-list {
+    border: 0;
+    border-radius: 0;
+}
+body.tosee-account-ui .tsa-notice {
+    padding: 20px 16px;
+    background: var(--tsa-bg);
+    border-color: var(--tsa-line);
+    box-shadow: none;
+}
+body.tosee-account-ui .tsa-notice:nth-child(even) {
+    background: var(--tsa-bg);
+}
+body.tosee-account-ui .tsa-notice.is-unread {
+    background: var(--tsa-selected);
+    box-shadow: none;
+}
+body.tosee-account-ui .tsa-notice > a {
+    border: 1px solid var(--tsa-line);
+    border-radius: 22px;
+    padding: 7px 14px;
+    color: var(--tsa-text);
+    font-size: 13px;
+}
+body.tosee-account-ui .tsa-home-orders article,
+.tosee-account-ui .tsa-profile,
+.tosee-account-ui .tsa-finance,
+.tosee-account-ui .tsa-accessibility,
+.tosee-account-ui .tsa-order-review {
+    border-color: var(--tsa-line);
+    border-radius: 9px;
+    box-shadow: none;
+}
+@media (max-width: 768px) {
+    body.tosee-account-ui .woocommerce-MyAccount-content {
+        padding: 16px;
+    }
+    body.tosee-account-ui .woocommerce-MyAccount-navigation a {
+        min-height: 48px;
+    }
+}
+
+/* Shared SVG account icon sizing; follows the site accent and text colors. */
+.tsa-icon {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    flex-shrink: 0;
+    vertical-align: middle;
+    pointer-events: none;
+}
+.woocommerce-MyAccount-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.woocommerce-MyAccount-navigation .is-active .tsa-icon {
+    color: var(--tsa-accent, #c9360b);
+}
+.tsa-notice-icon .tsa-icon {
+    width: 22px;
+    height: 22px;
+}
+.tsa-notice[data-kind="orders"] .tsa-notice-icon {
+    background: #e6f6e9;
+    color: #25883a;
+}
+.tsa-notice[data-kind="discount"] .tsa-notice-icon {
+    background: #fff0eb;
+    color: var(--tsa-accent, #c9360b);
+}
+.tsa-notice[data-kind="activity"] .tsa-notice-icon {
+    background: #fff2dd;
+    color: #a96b11;
+}
+.tsa-address-book h3,
+.tsa-order-review h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* The address dialog can move outside the WooCommerce content wrapper. */
+body.tosee-account-ui .tsa-addresses {
+    --tsa-address-ink: var(--tsa-text);
+}
+body.tosee-account-ui .tsa-address-dialog {
+    background: var(--tsa-bg);
+}
+body.tosee-account-ui .tsa-addresses :is(input:not([type="hidden"]), select, textarea) {
+    background: var(--tsa-bg);
+    color: var(--tsa-text);
+    border-color: var(--tsa-line);
+}
+body.tosee-account-ui
+    .tsa-addresses
+    :is(
+        .tsa-address-card p,
+        .tsa-address-fields label,
+        .tsa-map-disclosure,
+        [data-address-details] > p
+    ) {
+    color: var(--tsa-muted);
+}
+
+/* The legal billing address is separate from the delivery address book. */
+.tsa-company-address[hidden] {
+    display: none !important;
+}
+.tsa-company-address {
+    margin-block: 16px 4px;
+}
+.tsa-company-address h4 {
+    margin: 0 0 6px;
+}
+.tsa-company-address-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.tsa-company-address-grid .form-row {
+    float: none;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+}
+.tsa-company-address-grid .tsa-company-address-wide {
+    grid-column: 1/-1;
+}
+.tsa-company-address-grid :is(input, select, textarea) {
+    width: 100%;
+    box-sizing: border-box;
+}
+@media (max-width: 600px) {
+    .tsa-company-address-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

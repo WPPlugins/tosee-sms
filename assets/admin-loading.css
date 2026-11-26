@@ -1,0 +1,159 @@
+/* Quiet placeholders match Tosee's cards and RTL grid; no artificial delay. */
+.ta-app .ta-async-region {
+    min-width: 0;
+}
+.ta-app .ta-skeleton {
+    --ta-skeleton-base: #e9e5df;
+    --ta-skeleton-light: #f7f5f1;
+    pointer-events: none;
+    user-select: none;
+}
+.ta-app .ta-skeleton-line {
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin-block: 6px;
+    border-radius: 6px;
+    background: var(--ta-skeleton-base);
+    background-image: linear-gradient(
+        100deg,
+        transparent 25%,
+        var(--ta-skeleton-light) 50%,
+        transparent 75%
+    );
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    animation: ta-skeleton-shimmer 1.8s ease-in-out infinite;
+}
+.ta-app .ta-skeleton-line--short {
+    width: 38%;
+}
+.ta-app .ta-skeleton-line--title {
+    width: min(280px, 68%);
+    height: 22px;
+    margin-bottom: 18px;
+}
+.ta-app .ta-skeleton-line--number {
+    width: 56px;
+    height: 34px;
+    margin-top: 13px;
+}
+.ta-app .ta-skeleton-line--button {
+    width: min(230px, 75%);
+    height: 36px;
+}
+.ta-app .ta-skeleton-heading {
+    padding: 6px 2px 18px;
+}
+.ta-app .ta-skeleton-heading > .ta-skeleton-line:last-child {
+    width: 72%;
+}
+.ta-app .ta-skeleton-stats > div > .ta-skeleton-line:first-child {
+    width: 70%;
+}
+.ta-app .ta-skeleton-stats > div {
+    min-width: 0;
+}
+.ta-app .ta-skeleton-list {
+    overflow: hidden;
+}
+.ta-app .ta-skeleton-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    align-items: center;
+    min-height: 64px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--ta-border);
+}
+.ta-app .ta-skeleton-row:last-child {
+    border-bottom: 0;
+}
+.ta-app .ta-skeleton-row > .ta-skeleton-line:nth-child(even) {
+    width: 66%;
+}
+.ta-app .ta-skeleton--overview .ta-skeleton-row {
+    grid-template-columns: minmax(0, 1fr) 60px;
+    min-height: 60px;
+}
+.ta-app .ta-skeleton--health .ta-health-grid > div {
+    min-height: 68px;
+}
+.ta-app .ta-skeleton--table .ta-card {
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    padding: 10px 0;
+}
+.ta-app .ta-load-error {
+    border-inline-start: 3px solid #b84b2c;
+}
+.ta-app .ta-load-error > p {
+    margin-top: 0;
+}
+.ta-app .ta-load-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.ta-app .ta-load-fallback {
+    padding: 12px 14px;
+    border: 1px solid var(--ta-border);
+    border-radius: 10px;
+    background: var(--ta-surface, #fff);
+}
+@keyframes ta-skeleton-shimmer {
+    from {
+        background-position: 150% 0;
+    }
+    to {
+        background-position: -150% 0;
+    }
+}
+@media (max-width: 782px) {
+    .ta-app .ta-skeleton-row {
+        gap: 12px;
+        min-height: 58px;
+    }
+    .ta-app .ta-skeleton-line--number {
+        height: 28px;
+    }
+    .ta-app .ta-skeleton-heading > .ta-skeleton-line:last-child {
+        width: 90%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ta-app .ta-skeleton-line {
+        animation: none;
+        background-image: none;
+    }
+}
+@media (forced-colors: active) {
+    .ta-app .ta-skeleton-line {
+        animation: none;
+        background: CanvasText;
+        opacity: 0.15;
+    }
+}
+.ta-app .ta-layout > main {
+    position: relative;
+}
+.ta-app main[data-ta-navigation-loading="1"] > :not(.ta-navigation-placeholder) {
+    visibility: hidden;
+}
+.ta-app .ta-navigation-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    min-height: 400px;
+    padding: 18px;
+    background: var(--ta-surface, #fffdfa);
+    border-radius: 14px;
+}
+.ta-app .ta-navigation-placeholder > p {
+    font-weight: 600;
+}
+.ta-app .ta-navigation-placeholder .ta-skeleton {
+    max-width: 100%;
+}

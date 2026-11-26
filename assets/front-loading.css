@@ -1,0 +1,97 @@
+/* Neutral placeholders stay inside the component; no page blur or global overlay. */
+.ts-front-loading {
+    position: relative !important;
+}
+.ts-front-skeleton {
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 3;
+    border-radius: var(--tosee-radius, 14px);
+    padding: 18px;
+    display: grid;
+    gap: 13px;
+    align-content: start;
+    direction: rtl;
+    background: var(--tosee-bg, #fffdfa);
+}
+.ts-front-skeleton-line {
+    display: block;
+    height: 15px;
+    width: 100%;
+    border-radius: 6px;
+    background: #e9e7e3;
+    background: linear-gradient(100deg, #eceae6 25%, #f7f6f3 45%, #eceae6 65%);
+    background-size: 220% 100%;
+    animation: ts-front-shimmer 1.5s linear infinite;
+}
+.ts-front-skeleton-line:nth-child(3n + 1) {
+    width: 64%;
+}
+.ts-front-skeleton-line:nth-child(3n + 2) {
+    height: 29px;
+}
+.ts-front-skeleton-line:nth-child(3n) {
+    width: 86%;
+}
+.ts-front-skeleton--compact {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 6px 10px;
+    display: flex;
+    gap: 7px;
+    min-height: 20px;
+    background: var(--tosee-bg, #fffdfa);
+    border-radius: 6px;
+}
+.ts-front-skeleton--compact .ts-front-skeleton-line {
+    height: 8px !important;
+    flex: 1;
+    min-width: 0;
+    align-self: center;
+}
+.ts-front-skeleton--page,
+.ts-front-skeleton--rows {
+    position: absolute;
+    inset: 0;
+    min-height: 120px;
+    overflow: hidden;
+}
+.ts-front-skeleton--page .ts-front-skeleton-line:nth-child(2) {
+    height: 68px;
+    margin-bottom: 9px;
+}
+.ts-front-loading--cover {
+    min-height: 180px;
+}
+.ts-front-loading--cover > :not(.ts-front-skeleton) {
+    visibility: hidden;
+}
+@keyframes ts-front-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ts-front-skeleton-line {
+        animation: none;
+        background: #eceae6;
+    }
+}
+@media (forced-colors: active) {
+    .ts-front-skeleton-line {
+        background: CanvasText;
+        opacity: 0.15;
+    }
+}
+@media (max-width: 600px) {
+    .ts-front-skeleton {
+        padding: 14px;
+    }
+    .ts-front-skeleton--compact {
+        padding: 6px 8px;
+    }
+}

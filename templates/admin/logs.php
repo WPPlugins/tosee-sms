@@ -1,0 +1,2 @@
+<?php defined('ABSPATH') || exit; ?>
+<section data-ta-panel="logs"><?php Tosee_SMS_Admin_Loading::region('reports'); ?><div class="ta-card"><h3>پردازش دستی</h3><div id="ta-process-slot"></div></div><div class="ta-card"><h3>قطع اتصال شماره از حساب</h3><div id="ta-unlink-slot"></div></div></section>

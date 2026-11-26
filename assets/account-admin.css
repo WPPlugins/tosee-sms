@@ -1,0 +1,317 @@
+.tsa-settings {
+    --tsa-accent: #c9360b;
+    color: #272426;
+    max-width: 1120px;
+    margin: auto;
+}
+.tsa-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+.tsa-heading h2 {
+    font-size: 24px;
+}
+.tsa-heading > div > span {
+    color: #68615d;
+}
+.tsa-badge {
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: #f5f0e9;
+    color: #a82c08;
+    font-weight: 700;
+}
+.tsa-settings .tsa-card {
+    background: #fff;
+    border: 1px solid #e5ddd4;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 0 0 20px;
+    box-shadow: 0 2px 4px #27242605;
+}
+.tsa-card > h3 {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 1px solid #eee8e1;
+    margin: 0 0 22px;
+    padding-bottom: 18px;
+    font-size: 16px;
+}
+.tsa-card .dashicons {
+    color: #8b7164;
+}
+.tsa-settings p {
+    color: #68615d;
+    font-size: 13px;
+    line-height: 1.9;
+}
+.tsa-row {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid #f2eee9;
+}
+.tsa-row:last-child {
+    border: 0;
+}
+.tsa-settings select {
+    width: 100%;
+    max-width: 100%;
+    min-height: 42px;
+}
+.tsa-copy {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.tsa-copy code {
+    padding: 12px 20px;
+    border: 1px dashed #c9360b66;
+    border-radius: 8px;
+    background: #fffdfa;
+    direction: ltr;
+}
+.tsa-settings .ta-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    cursor: pointer;
+}
+.tsa-settings .ta-check input {
+    appearance: none;
+    width: 42px;
+    height: 24px;
+    border: 0;
+    border-radius: 30px;
+    background: #c5c5ca;
+    position: relative;
+    box-shadow: none;
+    flex-shrink: 0;
+    margin: 0;
+}
+.tsa-settings .ta-check input:before {
+    content: "";
+    display: block;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.15s;
+}
+.tsa-settings .ta-check input:checked {
+    background: var(--tsa-accent);
+}
+.tsa-settings .ta-check input:checked:before {
+    transform: translateX(18px);
+}
+.tsa-settings input:focus-visible,
+.tsa-settings button:focus-visible,
+.tsa-settings summary:focus-visible,
+.tsa-settings select:focus-visible,
+.tsa-settings textarea:focus-visible {
+    outline: 3px solid #a82c08;
+    outline-offset: 3px;
+}
+.tsa-colors {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+.tsa-settings .ta-field {
+    display: grid;
+    gap: 8px;
+    margin: 10px 0;
+}
+.tsa-settings input[type="color"] {
+    width: 100%;
+    height: 42px;
+}
+.tsa-settings input[type="number"] {
+    width: 100%;
+    min-height: 42px;
+}
+.tsa-switch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.tsa-menu-item {
+    background: #faf9f7;
+    border: 1px solid #eee8e1;
+    border-radius: 10px;
+    padding: 16px;
+}
+.tsa-menu-item details {
+    margin-top: 12px;
+}
+.tsa-menu-item summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: #68615d;
+}
+.tsa-tab {
+    border: 1px solid #e5ddd4;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+.tsa-tab > summary {
+    padding: 16px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.tsa-tab-body {
+    padding: 0 16px 20px;
+}
+.tsa-tab[hidden] {
+    display: none;
+}
+.tsa-settings textarea {
+    width: 100%;
+}
+.tsa-warning {
+    padding: 18px;
+    background: #fff3df;
+    border: 1px solid #e1bb78;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+.tsa-settings [data-tsa-status] {
+    font-size: 13px;
+}
+.tsa-settings [data-tsa-add] {
+    margin-top: 14px;
+}
+@media (max-width: 900px) {
+    .tsa-switch-grid,
+    .tsa-colors {
+        grid-template-columns: 1fr 1fr;
+    }
+    .tsa-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+@media (max-width: 600px) {
+    .tsa-settings .tsa-card {
+        padding: 16px;
+    }
+    .tsa-switch-grid,
+    .tsa-colors {
+        grid-template-columns: 1fr;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tsa-settings * {
+        transition: none !important;
+    }
+}
+@font-face {
+    font-family: ToseeAccount;
+    src: url("fonts/Arad-VF.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+.tsa-settings,
+.tsa-settings input,
+.tsa-settings select,
+.tsa-settings textarea,
+.tsa-settings button {
+    font-family: ToseeAccount, Tahoma, sans-serif;
+}
+.tsa-settings .tsa-card .tsa-colors:has([name="account[dashboard][title]"]) {
+    grid-template-columns: 1fr 2fr;
+}
+@media (max-width: 600px) {
+    .tsa-settings .tsa-card .tsa-colors:has([name="account[dashboard][title]"]) {
+        grid-template-columns: 1fr;
+    }
+}
+.tsa-admin-announcement {
+    margin: 18px 0;
+    padding: 22px;
+    border: 1px solid #e5ddd4;
+    border-radius: 16px;
+    background: #fffdfa;
+}
+.tsa-admin-announcement h3 {
+    margin-top: 0;
+}
+.tsa-admin-announcement > form {
+    display: grid;
+    gap: 12px;
+}
+.tsa-admin-announcement .tsa-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+}
+.tsa-admin-announcement :is(input, textarea, select) {
+    max-width: 620px;
+    width: 100%;
+}
+.tsa-admin-announcement ul {
+    padding-inline-start: 24px;
+}
+.tsa-admin-announcement p {
+    line-height: 1.8;
+}
+@media (max-width: 760px) {
+    .tsa-admin-announcement .tsa-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+.tsa-settings .tsa-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 8px 0;
+}
+.tsa-settings .tsa-toggle input[role="switch"] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    position: relative;
+    flex: none;
+    width: 38px;
+    height: 22px;
+    border: 0;
+    border-radius: 16px;
+    background: #b7bcc5;
+    box-shadow: none;
+    margin: 0;
+}
+.tsa-settings .tsa-toggle input[role="switch"]:before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 3px;
+    left: 3px;
+    border-radius: 50%;
+    background: #fff;
+    margin: 0;
+    transform: none;
+}
+.tsa-settings .tsa-toggle input[role="switch"]:checked {
+    background: var(--tsa-accent);
+}
+.tsa-settings .tsa-toggle input[role="switch"]:checked:before {
+    left: 19px;
+}
+.tsa-settings .tsa-toggle input:focus-visible {
+    outline: 2px solid #334155;
+    outline-offset: 3px;
+}

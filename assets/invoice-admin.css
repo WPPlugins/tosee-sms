@@ -1,0 +1,65 @@
+.ti-studio {
+    display: grid;
+    grid-template-columns: minmax(255px, 1fr) minmax(0, 2fr);
+    gap: 18px;
+    align-items: start;
+}
+.ti-studio > .ti-settings,
+.ti-studio > .ti-preview {
+    min-width: 0;
+    margin: 0;
+}
+.ti-studio .ti-settings > .ta-card {
+    margin: 0 0 12px;
+}
+.ti-studio .ti-preview {
+    position: sticky;
+    top: 48px;
+}
+.ti-studio .ti-preview > header p {
+    margin-top: 2px;
+}
+.ti-studio .ti-preview-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 0 12px;
+}
+.ti-studio .ti-preview-tabs [aria-pressed="true"] {
+    background: #a5333f;
+    border-color: #a5333f;
+    color: #fff;
+}
+.ti-studio .ti-preview-panel[hidden],
+.ti-studio [data-ti-clear][hidden],
+.ti-studio .ti-upload img[hidden] {
+    display: none !important;
+}
+.ti-studio .ti-upload {
+    display: grid;
+    gap: 7px;
+    border-top: 1px solid #e4e0dd;
+    padding: 9px 0;
+}
+.ti-studio .ti-upload img {
+    max-height: 55px;
+    max-width: 130px;
+    object-fit: contain;
+    justify-self: start;
+}
+.ti-studio .ti-sms summary {
+    cursor: pointer;
+    font-weight: 650;
+}
+.ti-studio .ti-document {
+    padding: 14px;
+}
+@media (max-width: 1080px) {
+    .ti-studio {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .ti-studio .ti-preview {
+        position: static;
+        grid-row: 1;
+    }
+}
