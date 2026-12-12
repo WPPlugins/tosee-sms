@@ -221,7 +221,12 @@ KEY expires (status,expires)
         $wpdb->query($wpdb->prepare("UPDATE %i SET status='cancelled',payload='',phone='',result='این قابلیت در نسخه ۱.۳.۲ حذف شده است.' WHERE status='pending' AND (event='review' OR event LIKE %s)",self::table('outbox'),$wpdb->esc_like('campaign:').'%'));
         Tosee_SMS_Sales::install();
         update_option('tosee_sms_db_version', TOSEE_SMS_VERSION, false);
-        if (!wp_next_scheduled('tosee_sms_tick')) wp_schedule_event(time()+60,'tosee_minute','tosee_sms_tick');
+        // On upgrade, the scheduler runs at init after WooCommerce is ready.
+        // Activation can occur after init, so reconcile the schedule immediately then.
+        delete_transient('tosee_sms_schedule_check');
+        if (did_action('init')) {
+            Tosee_SMS_Scheduler::ensure();
+        }
     }
     static function digits($s) { return strtr((string)$s,array_combine(preg_split('//u','۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩',-1,PREG_SPLIT_NO_EMPTY),str_split('01234567890123456789'))); }
     static function phone($s) {

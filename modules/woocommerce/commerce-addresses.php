@@ -110,7 +110,16 @@ class Tosee_SMS_Commerce_Addresses {
 
     static function fields($fields){
         if(self::active()&&WC()->cart&&WC()->cart->needs_shipping()&&!Tosee_Delivery_Checkout::pickup_only())foreach(['country','state','city','address_1','address_2','postcode'] as $key){$name='billing_'.$key;if(isset($fields['billing'][$name])){$fields['billing'][$name]['type']='hidden';$fields['billing'][$name]['required']=false;$fields['billing'][$name]['validate']=[];}}
-        if(self::active()&&WC()->cart&&WC()->cart->needs_shipping()&&!isset($fields['shipping']['shipping_phone']))$fields['shipping']['shipping_phone']=['type'=>'tel','label'=>'شماره تماس گیرنده','required'=>true,'class'=>['form-row-wide'],'priority'=>95,'validate'=>['phone']];return $fields;
+        // Checkout may already supply an optional phone. Keep its presentation
+        // and validation rules while enforcing the delivery contact requirement.
+        if (self::active() && WC()->cart && WC()->cart->needs_shipping() && !Tosee_Delivery_Checkout::pickup_only()) {
+            $phone = $fields['shipping']['shipping_phone'] ?? [];
+            $phone += ['type'=>'tel','label'=>'شماره تماس گیرنده','class'=>['form-row-wide'],'priority'=>95];
+            $phone['required'] = true;
+            $phone['validate'] = array_values(array_unique(array_merge((array) ($phone['validate'] ?? []), ['phone'])));
+            $fields['shipping']['shipping_phone'] = $phone;
+        }
+        return $fields;
     }
     static function matches($order,$a){
         $type=$order->get_shipping_address_1()?'shipping':'billing';foreach(['country','state','city','address_1','address_2','postcode'] as $key){$method='get_'.$type.'_'.$key;$expected=$key==='address_2'?Tosee_SMS_Account_Records::line2($a):($a[$key]??'');if(trim((string)$order->$method())!==trim((string)$expected))return false;}return true;

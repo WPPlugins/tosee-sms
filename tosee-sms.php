@@ -2,8 +2,9 @@
 /**
  * Plugin Name: Tosee SMS
  * Description: ورود پیامکی، پنل مشتری ووکامرس، اعلان سفارش، پیگیری درخواست‌ها و بازیابی سبد طوسی.
- * Version: 2.12.12
+ * Version: 2.12.13
  * Requires at least: 6.5
+ * WC tested up to: 11.3
  * Requires PHP: 8.0
  * Author: طوسی
  * Author URI: https://profiles.wordpress.org/hassanvafaei/
@@ -13,7 +14,7 @@
  * Text Domain: tosee-sms
  */
 defined('ABSPATH') || exit;
-define('TOSEE_SMS_VERSION', '2.12.12');
+define('TOSEE_SMS_VERSION', '2.12.13');
 define('TOSEE_SMS_FILE', __FILE__);
 define('TOSEE_SMS_DIR', plugin_dir_path(__FILE__));
 define('TOSEE_SMS_URL', plugin_dir_url(__FILE__));
